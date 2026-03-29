@@ -105,3 +105,20 @@ async function driveGetStorageQuota() {
   const data = await driveRequest('/about?fields=storageQuota');
   return data.storageQuota;
 }
+
+async function driveGetThumbnail(fileId) {
+  const token = getAccessToken();
+  if (!token) return null;
+  try {
+    // Download the actual file via Drive API (CORS-safe) and create a blob URL
+    const resp = await fetch(
+      `${DRIVE_API_BASE}/files/${fileId}?alt=media`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    if (!resp.ok) return null;
+    const blob = await resp.blob();
+    return URL.createObjectURL(blob);
+  } catch {
+    return null;
+  }
+}

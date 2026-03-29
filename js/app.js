@@ -227,9 +227,7 @@ function createImageCard(image, preset) {
   card.innerHTML = `
     <div class="image-thumb">
       <input type="checkbox" class="image-checkbox" data-id="${image.id}">
-      ${image.thumbnailLink
-        ? `<img src="${image.thumbnailLink}" alt="" crossorigin="anonymous">`
-        : '<span>&#128444;</span>'}
+      <span class="thumb-placeholder">&#128444;</span>
     </div>
     <div class="image-info">
       <div class="image-name" title="${escapeHtml(image.name)}">${escapeHtml(image.name)}</div>
@@ -260,7 +258,26 @@ function createImageCard(image, preset) {
     compressOneImage(image);
   });
 
+  // Load thumbnail — download actual file via Drive API (only for images under 5MB)
+  const fileSize = parseInt(image.size || 0);
+  if (fileSize > 0 && fileSize < 5 * 1024 * 1024) {
+    loadThumbnail(image.id, card);
+  }
+
   return card;
+}
+
+async function loadThumbnail(fileId, card) {
+  const blobUrl = await driveGetThumbnail(fileId);
+  if (blobUrl) {
+    const thumb = card.querySelector('.image-thumb');
+    const placeholder = thumb.querySelector('.thumb-placeholder');
+    if (placeholder) placeholder.remove();
+    const img = document.createElement('img');
+    img.src = blobUrl;
+    img.alt = '';
+    thumb.appendChild(img);
+  }
 }
 
 function updateCompressButton() {
