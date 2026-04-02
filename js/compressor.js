@@ -1,6 +1,11 @@
 /**
  * Image compression using Canvas API.
  * No WASM, no external libs — pure browser.
+ *
+ * SHARED CODE — this file is the source of truth.
+ * Desktop app (spaceknight-desktop/renderer/js/compressor.js) extends this with video/audio.
+ * When editing compressImage or loadImage, apply the same change to desktop.
+ * Run sync-check.sh from spaceknight-desktop/ to verify.
  */
 
 const COMPRESSION_PRESETS = {

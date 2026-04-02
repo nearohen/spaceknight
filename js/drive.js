@@ -1,5 +1,11 @@
 /**
  * Google Drive API — direct browser calls, no backend.
+ *
+ * SHARED CODE — this file is the source of truth for Drive API functions.
+ * Desktop app (spaceknight-desktop/renderer/js/drive.js) mirrors these functions
+ * and adds driveListMedia, driveTrashFile, driveUntrashFile, driveListTrashed.
+ * When editing shared functions, apply the same change to desktop.
+ * Run sync-check.sh from spaceknight-desktop/ to verify.
  */
 
 const DRIVE_API_BASE = 'https://www.googleapis.com/drive/v3';
