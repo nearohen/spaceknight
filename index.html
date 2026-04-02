@@ -30,6 +30,12 @@
       </div>
     </header>
 
+    <!-- Desktop upsell banner -->
+    <div class="upsell-banner" id="upsell-banner">
+      <span>Want to compress <strong>videos &amp; audio</strong> too? <a href="https://github.com/nearohen/spaceknight-desktop/releases" target="_blank">Download SpaceKnight Desktop</a> — free during beta.</span>
+      <button class="upsell-close" id="upsell-close">&times;</button>
+    </div>
+
     <main>
       <!-- Sidebar: folder browser -->
       <aside id="sidebar">
@@ -107,6 +113,21 @@
           <button class="btn btn-secondary" id="btn-discard">Discard</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Dev Panel (hidden in production — Ctrl+Shift+D to toggle on localhost) -->
+  <div id="dev-panel" class="dev-panel" style="display:none">
+    <div class="dev-panel-header">
+      <span>Dev Panel</span>
+      <button class="btn btn-secondary btn-small" id="dev-close">&times;</button>
+    </div>
+    <div class="dev-panel-body">
+      <button class="btn btn-secondary" id="dev-delete-compressed">Delete all *_compressed.* files</button>
+      <button class="btn btn-secondary" id="dev-restore-trash">Restore recent trash</button>
+      <button class="btn btn-secondary" id="dev-empty-trash">Empty Drive trash</button>
+      <button class="btn btn-secondary" id="dev-reload-images">Reload images</button>
+      <div class="dev-log" id="dev-log"></div>
     </div>
   </div>
 

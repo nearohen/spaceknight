@@ -106,19 +106,40 @@ async function driveGetStorageQuota() {
   return data.storageQuota;
 }
 
-async function driveGetThumbnail(fileId) {
+// ── Dev helpers ───────────────────────────────────────────────────────
+
+async function driveTrashFile(fileId) {
+  await driveRequest(`/files/${fileId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trashed: true }),
+  });
+}
+
+async function driveUntrashFile(fileId) {
+  await driveRequest(`/files/${fileId}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trashed: false }),
+  });
+}
+
+async function driveListTrashed() {
+  const data = await driveRequest(
+    `/files?q=trashed=true&fields=files(id,name,size,mimeType,trashedTime)&orderBy=modifiedTime desc&pageSize=50`
+  );
+  return data.files || [];
+}
+
+async function driveEmptyTrash() {
   const token = getAccessToken();
-  if (!token) return null;
-  try {
-    // Download the actual file via Drive API (CORS-safe) and create a blob URL
-    const resp = await fetch(
-      `${DRIVE_API_BASE}/files/${fileId}?alt=media`,
-      { headers: { Authorization: `Bearer ${token}` } }
-    );
-    if (!resp.ok) return null;
-    const blob = await resp.blob();
-    return URL.createObjectURL(blob);
-  } catch {
-    return null;
+  if (!token) throw new Error('Not authenticated');
+  const resp = await fetch(`${DRIVE_API_BASE}/files/emptyTrash`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!resp.ok && resp.status !== 204) {
+    throw new Error(`Empty trash failed: ${resp.status}`);
   }
 }
+

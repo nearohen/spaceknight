@@ -40,10 +40,12 @@ async function compressImage(inputBuffer, mimeType, presetKey = 'medium') {
   const ctx = canvas.getContext('2d');
   ctx.drawImage(img, 0, 0, width, height);
 
-  // Export — JPEG or WebP for best compression
-  // PNG stays PNG only if original was PNG and preset is light
+  // Output format: preserve the original format
+  // - JPEG → JPEG (Drive thumbnails break with WebP)
+  // - PNG → PNG (preserves alpha/transparency)
+  // - Everything else → JPEG (safe default)
   let outputMime = 'image/jpeg';
-  if (mimeType === 'image/png' && presetKey === 'light') {
+  if (mimeType === 'image/png') {
     outputMime = 'image/png';
   } else if (mimeType === 'image/webp') {
     outputMime = 'image/webp';
